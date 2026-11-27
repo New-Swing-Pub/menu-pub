@@ -1,17 +1,18 @@
 <!DOCTYPE html>
+
 <html lang="it">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <title>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>
    New Swing Pub | Misilmeri
   </title>
-  <meta content="New Swing Pub a Misilmeri, Corso IV Aprile 43. Panini, pinse, cocktail, birre ed eventi. Scopri il locale e il men&ugrave;." name="description"/>
-  <meta content="#000000" name="theme-color"/>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-  <style>
+<meta content="New Swing Pub a Misilmeri, Corso IV Aprile 43. Panini, pinse, cocktail, birre ed eventi. Scopri il locale e il menù." name="description"/>
+<meta content="#000000" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
    :root {
   --bg:#000000;
   --panel:#121212;
@@ -508,416 +509,306 @@ section[id] { scroll-margin-top:90px; }
 @media(max-width:540px) { .hero h1 { font-size:clamp(45px,12vw,70px); } .brand {font-size:17px;gap:8px;} .brand-logo {width:40px;height:40px;} .brand small {font-size:9px;letter-spacing:1px;} .nav {gap:8px;} .container {padding-left:18px;padding-right:18px;} }
 @media(prefers-reduced-motion:reduce) { html {scroll-behavior:auto;} *,*::before,*::after {animation:none!important;transition:none!important;} .reveal {opacity:1;transform:none;} }
 
+
+[hidden]{display:none!important}.sala-photo{width:100%;max-height:520px;object-fit:cover;object-position:center 55%;margin-top:24px;border:1px solid #514632}.food-photo{width:100%;height:230px;object-fit:cover;margin-bottom:20px}.card:has(.food-photo){justify-content:flex-start}.week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:32px 0}.day{padding:22px;border:1px solid #514632;background:#121212}.day.today{border:2px solid var(--gold);background:#211c14}.day.closed{color:var(--muted)}.day strong{color:var(--gold);font-size:13px;letter-spacing:1px}.day h3{font:600 25px "Bodoni Moda",Georgia,serif;margin:12px 0}.social{scroll-margin-top:100px;margin-top:35px}.social h2{font:600 32px "Bodoni Moda",Georgia,serif;color:var(--gold)}@media(max-width:800px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.week{grid-template-columns:1fr}.sala-photo{max-height:460px}}
 </style>
- </head>
- <body>
-  <div class="top">
-   CORSO IV APRILE 43 &middot; MISILMERI (PA)
+</head>
+<body>
+<div class="top">
+   CORSO IV APRILE 43 · MISILMERI (PA)
   </div>
-  <header class="header">
-   <nav class="container nav">
-    <a class="brand" href="#inizio">
-     <img alt="Logo originale New Swing Pub" class="brand-logo" src="../logo-new-swing-pub.jpeg"/>
-     <span>
+<header class="header">
+<nav class="container nav">
+<a class="brand" href="#inizio">
+<img alt="Logo originale New Swing Pub" class="brand-logo" src="../logo-new-swing-pub.jpeg"/>
+<span>
       NEW SWING PUB
       <small>
-       FOOD &middot; DRINK &middot; MUSIC
+       FOOD · DRINK · MUSIC
       </small>
-     </span>
-    </a>
-    <button aria-controls="navlinks" aria-expanded="false" class="menu-toggle" id="toggle">
-     ☰ Men&ugrave;
+</span>
+</a>
+<button aria-controls="navlinks" aria-expanded="false" class="menu-toggle" id="toggle">
+     ☰ Menù
     </button>
-    <div class="links" id="navlinks">
-     <a href="#pub">
+<div class="links" id="navlinks">
+<a href="#pub">
       Il Pub
      </a>
-     <a href="#cucina">
+<a href="#cucina">
       La Cucina
      </a>
-     <a href="#eventi">
+<a href="#eventi">
       Eventi
      </a>
-     <a href="#galleria">
-      Galleria
-     </a>
-     <a href="#contatti">
+
+<a href="#contatti">
       Contatti
      </a>
-     <a class="btn gold" href="https://new-swing-pub.github.io/menu-pub/" rel="noopener noreferrer" target="_blank">
-      Men&ugrave; digitale
+<a class="btn gold" href="https://new-swing-pub.github.io/menu-pub/" rel="noopener noreferrer" target="_blank">
+      Menù digitale
      </a>
-    </div>
-   </nav>
-  </header>
-  <main>
-   <section class="hero" id="inizio">
-    <div class="container">
-     <p class="eyebrow">
-      Misilmeri &middot; Sicilia
+</div>
+</nav>
+</header>
+<main>
+<section class="hero" id="inizio">
+<div class="container">
+<p class="eyebrow">
+      Misilmeri · Sicilia
      </p>
-     <h1>
+<h1>
       NEW
       <span>
        SWING PUB
       </span>
-     </h1>
-     <p class="lead">
+</h1>
+<p class="lead">
       Il tuo posto, la tua musica, il tuo divertimento. Panini, pinse, birre e cocktail: allo Swing ogni serata ha il suo ritmo.
      </p>
-     <div class="actions">
-      <a class="btn gold" href="https://new-swing-pub.github.io/menu-pub/" rel="noopener noreferrer" target="_blank">
-       Scopri il men&ugrave;
+<div class="actions">
+<a class="btn gold" href="https://new-swing-pub.github.io/menu-pub/" rel="noopener noreferrer" target="_blank">
+       Scopri il menù
       </a>
-      <a class="btn outline" href="#eventi">
+<a class="btn outline" href="#eventi">
        Le nostre serate
       </a>
-     </div>
-     <div class="chips">
-      <span>
+<a class="btn outline" href="#contatti">Prenotazioni</a><a class="btn outline" href="#social">Seguici sui social</a></div>
+<div class="chips">
+<span>
        🍔 Food &amp; Pinsa
       </span>
-      <span>
+<span>
        🍸 Cocktail &amp; Birre
       </span>
-      <span>
+<span>
        🎧 DJ Set &amp; Eventi
       </span>
-     </div>
-    </div>
-   </section>
-   <div class="ticker">
-    <span>
+</div>
+</div>
+</section>
+<div class="ticker">
+<span>
      NEW SWING PUB ✦ FOOD &amp; DRINK ✦ MISILMERI ✦ DJ SET ✦ PINSA &amp; BURGER ✦ COCKTAIL ✦ NEW SWING PUB ✦ FOOD &amp; DRINK ✦ MISILMERI ✦ DJ SET ✦ PINSA &amp; BURGER ✦ COCKTAIL ✦
     </span>
-   </div>
-   <section class="section" id="pub">
-    <div class="container">
-     <p class="eyebrow">
+</div>
+<section class="section" id="pub">
+<div class="container">
+<p class="eyebrow">
       01 / Il nostro mondo
      </p>
-     <h2 class="section-title">
+<h2 class="section-title">
       NON SOLO UN PUB.
       <br/>
-      <em>
+<em>
        UN'ATMOSFERA.
       </em>
-     </h2>
-     <p class="intro">
-      Il New Swing Pub &egrave; il punto d'incontro per chi ama mangiare bene, bere qualcosa in compagnia e vivere serate piene di energia. Ti aspettiamo a Misilmeri, in Corso IV Aprile 43.
-     </p>
-     <div class="features">
-      <div class="feature reveal">
-       <strong>
+</h2>
+<p class="intro">
+      Il New Swing Pub è il punto d'incontro per chi ama mangiare bene, bere qualcosa in compagnia e vivere serate piene di energia. Ti aspettiamo a Misilmeri, in Corso IV Aprile 43.
+     </p><img alt="Sala interna del New Swing Pub" class="sala-photo" loading="lazy" src="immagini/sala-interna.jpg"/>
+<div class="features">
+<div class="feature reveal">
+<strong>
         Food da condividere
        </strong>
-       <p>
-        Panini, pinse, bruschettoni e sfiziosit&agrave; per ogni occasione.
+<p>
+        Panini, pinse, bruschettoni e sfiziosità per ogni occasione.
        </p>
-      </div>
-      <div class="feature reveal">
-       <strong>
+</div>
+<div class="feature reveal">
+<strong>
         Il piacere del bar
        </strong>
-       <p>
+<p>
         Cocktail, birre e drink da gustare con gli amici.
        </p>
-      </div>
-      <div class="feature reveal">
-       <strong>
+</div>
+<div class="feature reveal">
+<strong>
         Musica &amp; divertimento
        </strong>
-       <p>
+<p>
         DJ set, serate a tema e appuntamenti speciali.
        </p>
-      </div>
-     </div>
-    </div>
-   </section>
-   <section class="section dark" id="cucina">
-    <div class="container">
-     <p class="eyebrow">
+</div>
+</div>
+</div>
+</section>
+<section class="section dark" id="cucina">
+<div class="container">
+<p class="eyebrow">
       02 / Sapori Swing
      </p>
-     <h2 class="section-title">
+<h2 class="section-title">
       LA CUCINA
       <em>
        HA RITMO.
       </em>
-     </h2>
-     <div class="cards">
-      <article class="card reveal">
-       <span class="number">
+</h2>
+<div class="cards">
+<article class="card reveal"><img alt="Panini &amp; Burger" class="food-photo" loading="lazy" src="immagini/burger.jpg"/>
+<span class="number">
         01 /
        </span>
-       <h3>
+<h3>
         Panini &amp; Burger
        </h3>
-       <p>
+<p>
         Gusto, carattere e combinazioni tutte da scoprire.
        </p>
-      </article>
-      <article class="card reveal">
-       <span class="number">
+</article>
+<article class="card reveal">
+<span class="number">
         02 /
        </span>
-       <h3>
+<h3>
         Pinse
        </h3>
-       <p>
-        Dalla classica Margherita alle nostre proposte pi&ugrave; sfiziose.
+<p>
+        Dalla classica Margherita alle nostre proposte più sfiziose.
        </p>
-      </article>
-      <article class="card reveal">
-       <span class="number">
+</article>
+<article class="card reveal">
+<span class="number">
         03 /
        </span>
-       <h3>
+<h3>
         Bruschettoni
        </h3>
-       <p>
-        Porchetta Crunch, Pistacchioso e tante altre specialit&agrave;.
+<p>
+        Porchetta Crunch, Pistacchioso e tante altre specialità.
        </p>
-      </article>
-      <article class="card reveal">
-       <span class="number">
+</article>
+<article class="card reveal">
+<span class="number">
         04 /
        </span>
-       <h3>
+<h3>
         Fritti &amp; Box
        </h3>
-       <p>
-        Patatine, nuggets, panelle e sfiziosit&agrave; da condividere.
+<p>
+        Patatine, nuggets, panelle e sfiziosità da condividere.
        </p>
-      </article>
-      <article class="card reveal">
-       <span class="number">
+</article>
+<article class="card reveal"><img alt="Cocktail" class="food-photo" loading="lazy" src="immagini/cocktail.jpg"/>
+<span class="number">
         05 /
        </span>
-       <h3>
+<h3>
         Cocktail
        </h3>
-       <p>
+<p>
         I grandi classici e i drink perfetti per la tua serata.
        </p>
-      </article>
-      <article class="card reveal">
-       <span class="number">
+</article>
+<article class="card reveal">
+<span class="number">
         06 /
        </span>
-       <h3>
+<h3>
         Birre &amp; Drink
        </h3>
-       <p>
+<p>
         Il brindisi giusto per ogni occasione.
        </p>
-      </article>
-     </div>
-    </div>
-   </section>
-   <section class="section" id="menu">
-    <div class="container split">
-     <div>
-      <p class="eyebrow">
+</article>
+<article class="card reveal"><img alt="Tagliere di salumi" class="food-photo" loading="lazy" src="immagini/tagliere.jpg"/><span class="number">07 /</span><h3>Taglieri</h3><p>Il gusto di stare insieme.</p></article></div>
+</div>
+</section>
+<section class="section" id="menu">
+<div class="container split">
+<div>
+<p class="eyebrow">
        03 / Tutto da scoprire
       </p>
-      <h2 class="section-title">
+<h2 class="section-title">
        SCEGLI IL TUO
        <em>
         GUSTO.
        </em>
-      </h2>
-      <p class="intro">
-       Sfoglia il men&ugrave; digitale dello Swing e scopri tutte le nostre specialit&agrave;, i cocktail e le bevande.
+</h2>
+<p class="intro">
+       Sfoglia il menù digitale dello Swing e scopri tutte le nostre specialità, i cocktail e le bevande.
       </p>
-      <div class="actions">
-       <a class="btn gold" href="https://new-swing-pub.github.io/menu-pub/" rel="noopener noreferrer" target="_blank">
-        Apri il men&ugrave; digitale
+<div class="actions">
+<a class="btn gold" href="https://new-swing-pub.github.io/menu-pub/" rel="noopener noreferrer" target="_blank">
+        Apri il menù digitale
        </a>
-      </div>
-     </div>
-     <div class="visual">
-      <div class="emblem">
-       <img alt="Logo New Swing Pub" class="large-logo" src="../logo-new-swing-pub.jpeg"/>
-      </div>
-     </div>
-    </div>
-   </section>
-   <section class="section dark" id="eventi">
-    <div class="container">
-     <p class="eyebrow">
+</div>
+</div>
+<div class="visual">
+<div class="emblem">
+<img alt="Logo New Swing Pub" class="large-logo" src="../logo-new-swing-pub.jpeg"/>
+</div>
+</div>
+</div>
+</section>
+<section class="section dark" id="eventi">
+<div class="container">
+<p class="eyebrow">
       04 / Vivi la notte
      </p>
-     <h2 class="section-title">
-      ALLO SWING
-      <em>
-       SI FA SERATA.
-      </em>
-     </h2>
-     <p class="intro">
-      Ogni evento &egrave; un'occasione per ritrovarsi. Seguici per conoscere il programma aggiornato.
-     </p>
-     <div class="events">
-      <article class="event reveal">
-       <div class="date">
-        MUSICA
-       </div>
-       <h3>
-        DJ Set
-       </h3>
-       <p>
-        La colonna sonora delle nostre serate speciali.
-       </p>
-      </article>
-      <article class="event reveal">
-       <div class="date">
-        EVENTI
-       </div>
-       <h3>
-        Serate a tema
-       </h3>
-       <p>
-        Feste, appuntamenti speciali e tanto divertimento.
-       </p>
-      </article>
-      <article class="event reveal">
-       <div class="date">
-        IN COMPAGNIA
-       </div>
-       <h3>
-        Sport &amp; TV
-       </h3>
-       <p>
-        Segui gli eventi sportivi sul maxi schermo del locale.
-       </p>
-      </article>
-     </div>
-    </div>
-   </section>
-   <section class="section" id="galleria">
-    <div class="container">
-     <p class="eyebrow">
-      05 / Dentro lo Swing
-     </p>
-     <h2 class="section-title">
-      LA NOSTRA
-      <em>
-       ATMOSFERA.
-      </em>
-     </h2>
-     <p class="intro">
-      Scopri il locale, i nostri piatti e le serate dello Swing.
-     </p>
-     <div class="gallery">
-      <div class="photo">
-       <div>
-        <strong>
-         IL LOCALE
-        </strong>
-        Foto da inserire
-       </div>
-      </div>
-      <div class="photo">
-       <div>
-        <strong>
-         IL BANCONE
-        </strong>
-        Foto da inserire
-       </div>
-      </div>
-      <div class="photo">
-       <div>
-        <strong>
-         LE NOSTRE PINSE
-        </strong>
-        Foto da inserire
-       </div>
-      </div>
-      <div class="photo">
-       <div>
-        <strong>
-         COCKTAIL
-        </strong>
-        Foto da inserire
-       </div>
-      </div>
-      <div class="photo">
-       <div>
-        <strong>
-         DJ SET
-        </strong>
-        Foto da inserire
-       </div>
-      </div>
-      <div class="photo">
-       <div>
-        <strong>
-         LE SERATE
-        </strong>
-        Foto da inserire
-       </div>
-      </div>
-     </div>
-    </div>
-   </section>
-   <section class="section dark" id="contatti">
-    <div class="container">
-     <p class="eyebrow">
-      06 / Vieni a trovarci
-     </p>
-     <h2 class="section-title">
+<h2 class="section-title">LA SETTIMANA <em>ALLO SWING.</em></h2>
+<p class="intro">Scopri la programmazione settimanale. Per tutte le novità seguici sui social.</p>
+<div class="week" id="week"></div><p class="intro" id="week-note">Programmazione in aggiornamento.</p><a class="btn outline" href="#social">Seguici sui social</a>
+</div>
+</section>
+
+<section class="section dark" id="contatti">
+<div class="container">
+<p class="eyebrow">05 / Vieni a trovarci</p>
+<h2 class="section-title">
       CI VEDIAMO
       <em>
        ALLO SWING.
       </em>
-     </h2>
-     <div class="info-grid">
-      <div class="info-panel">
-       <h3>
+</h2>
+<div class="info-grid">
+<div class="info-panel">
+<h3>
         New Swing Pub
        </h3>
-       <p>
+<p>
         Corso IV Aprile 43
         <br/>
         Misilmeri (PA), Sicilia
        </p>
-       <p>
+<p>
         Per prenotazioni e informazioni contattaci attraverso i nostri canali ufficiali.</p><p><strong>Orari di apertura</strong><br/>Domenica, lunedì, mercoledì e giovedì: 18:00–01:00<br/>Venerdì e sabato: 18:00–03:00<br/>Martedì: chiuso
        </p>
-       <div class="actions">
-        <a class="btn gold" href="https://www.google.com/maps/search/?api=1&amp;query=Corso+IV+Aprile+43+Misilmeri" rel="noopener" target="_blank">
+<div class="actions">
+<a class="btn gold" href="https://www.google.com/maps/search/?api=1&amp;query=Corso+IV+Aprile+43+Misilmeri" rel="noopener" target="_blank">
          Indicazioni stradali
         </a>
-       </div>
-       <p style="color:var(--muted);font-size:14px">
-        Telefono e link social da completare.
-       </p>
-      </div>
-      <div class="info-panel" style="padding:0;overflow:hidden">
-       <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Corso%20IV%20Aprile%2043%2C%20Misilmeri&amp;z=16&amp;output=embed" title="Mappa New Swing Pub">
-       </iframe>
-      </div>
-     </div>
-    </div>
-   </section>
-  </main>
-  <footer class="footer">
-   <div class="container">
-    <strong>
+<a class="btn outline" data-contact="whatsapp" hidden="">Prenota su WhatsApp</a></div>
+
+<p id="contact-note">Recapito per prenotazioni in aggiornamento.</p></div>
+<div class="info-panel" style="padding:0;overflow:hidden">
+<iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Corso%20IV%20Aprile%2043%2C%20Misilmeri&amp;z=16&amp;output=embed" title="Mappa New Swing Pub">
+</iframe>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container">
+<strong>
      NEW SWING PUB
     </strong>
-    <p>
-     Food &middot; Drink &middot; Music &middot; Misilmeri
+<p>
+     Food · Drink · Music · Misilmeri
     </p>
-    <div class="footer-bottom">
-     &copy;
+<div class="social" id="social"><h2>LO SWING NON SI FERMA MAI.</h2><p>Seguici per scoprire eventi, promozioni e novità.</p><div class="actions"><a class="btn outline" data-contact="instagram" hidden="">Instagram</a><a class="btn outline" data-contact="facebook" hidden="">Facebook</a><a class="btn outline" data-contact="justeat" hidden="">Just Eat</a></div><p id="social-note">Collegamenti social in aggiornamento.</p></div><div class="footer-bottom">
+     ©
      <span id="year">
-     </span>
-     New Swing Pub &middot; Corso IV Aprile 43, Misilmeri (PA)
+</span>
+     New Swing Pub · Corso IV Aprile 43, Misilmeri (PA)
     </div>
-   </div>
-  </footer>
-  <script>
+</div>
+</footer>
+<script>
    // Menù di navigazione su smartphone
 const toggle = document.getElementById("toggle");
 const links = document.getElementById("navlinks");
@@ -954,6 +845,24 @@ if ("IntersectionObserver" in window) {
 } else {
   animatedElements.forEach((element) => element.classList.add("visible"));
 }
-  </script>
- </body>
+  
+// MODIFICA QUI LA PROGRAMMAZIONE SETTIMANALE
+const programma = [
+  ["Lunedì", "Programma in aggiornamento"],
+  ["Martedì", "Chiuso"],
+  ["Mercoledì", "Programma in aggiornamento"],
+  ["Giovedì", "Programma in aggiornamento"],
+  ["Venerdì", "Programma in aggiornamento"],
+  ["Sabato", "Programma in aggiornamento"],
+  ["Domenica", "Programma in aggiornamento"]
+];
+const oggi = (new Date().getDay()+6)%7;
+programma.forEach(([giorno,evento],i)=>{const card=document.createElement('article');card.className='day'+(i===oggi?' today':'')+(i===1?' closed':'');const label=document.createElement('strong');label.textContent=giorno.toUpperCase()+(i===oggi?' · OGGI':'');const title=document.createElement('h3');title.textContent=evento;card.append(label,title);document.getElementById('week').append(card);});
+// INSERISCI QUI I LINK COMPLETI (WhatsApp: https://wa.me/39...)
+const contatti={whatsapp:'https://wa.me/393516698100',instagram:'https://www.instagram.com/newswingpub/',facebook:'https://www.facebook.com/newswingpub/',justeat:''};
+Object.entries(contatti).forEach(([key,url])=>{if(!url)return;document.querySelectorAll('[data-contact="'+key+'"]').forEach(a=>{a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.hidden=false;});});
+if(contatti.whatsapp)document.getElementById('contact-note').hidden=true;
+if(contatti.instagram||contatti.facebook||contatti.justeat)document.getElementById('social-note').hidden=true;
+</script>
+</body>
 </html>
