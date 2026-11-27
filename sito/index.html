@@ -812,9 +812,9 @@ const programma = [
   ["Martedì", "Chiuso"],
   ["Mercoledì", "Programma in aggiornamento"],
   ["Giovedì", "Programma in aggiornamento"],
-  ["Venerdì", "Programma in aggiornamento"],
-  ["Sabato", "Programma in aggiornamento"],
-  ["Domenica", "Programma in aggiornamento"]
+  ["Venerdì", "Dj set o musica dal vivo + SWING LIVE"],
+  ["Sabato", "Saturday SWING LIVE"],
+  ["Domenica", "Sunday Relax"]
 ];
 const oggi = (new Date().getDay()+6)%7;
 programma.forEach(([giorno,evento],i)=>{const card=document.createElement('article');card.className='day'+(i===oggi?' today':'')+(i===1?' closed':'');const label=document.createElement('strong');label.textContent=giorno.toUpperCase()+(i===oggi?' · OGGI':'');const title=document.createElement('h3');title.textContent=evento;card.append(label,title);document.getElementById('week').append(card);});
