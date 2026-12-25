@@ -174,15 +174,6 @@
     .quick-categories a { display:inline-flex; flex:0 0 auto; align-items:center; min-height:39px; padding:0 .9rem; border:1px solid var(--gold-line); color:var(--gold); text-decoration:none; border-radius:40px; font-size:.76rem; font-weight:600; }
     .quick-categories a:is(:hover,:focus-visible) { background:#272014; outline:1px solid var(--gold); }
     button { font-family:inherit; }
-    .filter-area { border:1px solid #d9bc803c; border-radius:15px; padding:.85rem; margin:.8rem 0 .65rem; background:#0d0c0a; }
-    .filter-head { display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:.65rem; }
-    .filter-heading { font-size:.81rem; color:var(--gold); font-weight:700; margin:0; }
-    .reset-filters { background:none; border:0; padding:.3rem; color:var(--gold); font-size:.73rem; text-decoration:underline; cursor:pointer; }
-    .filter-list { display:flex; flex-wrap:wrap; gap:.4rem; }
-    .filter-chip { display:inline-flex; align-items:center; gap:.4rem; padding:.48rem .68rem; min-height:39px; border:1px solid #d9bc8045; border-radius:8px; background:#16130f; color:var(--white); font-size:.74rem; font-weight:600; text-align:left; cursor:pointer; }
-    .filter-chip[aria-pressed="true"] { border-color:var(--gold); background:var(--gold); color:#171209; }
-    .filter-icon, .tag-icon { line-height:1; font-size:1.02rem; }
-    .filter-help { margin:.68rem 0 0; color:#c6bba8; font-size:.68rem; line-height:1.5; }
     .tool-meta p { margin:.55rem 0 0; font-size:.74rem; color:var(--gold-soft); }
     .no-results { padding:1.15rem; background:#14110d; border:1px solid var(--gold-line); border-radius:12px; text-align:center; font-size:.85rem; }
     .item.interactive-item { display:flex; gap:.9rem; align-items:flex-start; position:relative; border:1px solid #d9bc802b; background:#100e0b; border-radius:13px; padding:.85rem; margin:.8rem 0; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .16s,border-color .16s; }
@@ -199,13 +190,6 @@
     .item.interactive-item .price { font-size:.88rem; text-align:right; white-space:normal; max-width:92px; }
     .item.interactive-item .item-desc { font-size:.76rem; line-height:1.48; margin-top:.3rem; overflow-wrap:anywhere; }
     .item.interactive-item .item-desc:empty { display:none; }
-    .product-tags { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin-top:.6rem; }
-    .tag-pill { display:inline-flex; align-items:center; gap:.28rem; color:var(--white); background:#211b13; border:1px solid #d9bc8048; border-radius:6px; padding:.24rem .42rem; font-size:.65rem; font-weight:600; line-height:1.1; max-width:100%; }
-    .tag-pill.suggested { border-style:dashed; }
-    .tag-question { color:var(--gold); font-size:.73rem; font-weight:700; }
-    .tag-pill[data-tag="surgelato"] { border-color:#89cdeb6a; color:#b5e7ff; background:#13242c; }
-    .tag-pill[data-tag="vegetariano"], .tag-pill[data-tag="vegano"] { border-color:#8ad28f5b; color:#bce6a0; background:#172415; }
-    .tag-pill[data-tag="glutine"], .tag-pill[data-tag="frutta-secca"] { border-color:#e4b46c6b; color:#f4d396; }
     .item-action { display:flex; justify-content:flex-end; align-items:center; gap:.35rem; margin-top:.45rem; font-size:.66rem; color:var(--gold-soft); font-weight:600; }
     .item-action .arrow { font-size:1.08rem; line-height:1; }
     dialog.swing-dialog { border:1px solid var(--gold-line); padding:0; border-radius:21px; width:min(460px,calc(100% - 24px)); max-width:calc(100% - 24px); max-height:calc(100dvh - 24px); background:#10100f; color:var(--white); box-shadow:0 30px 90px #000b; overflow:auto; }
@@ -220,8 +204,6 @@
     .dialog-title { color:var(--gold); font-family:"Bodoni Moda",Georgia,serif; font-size:1.9rem; line-height:1.1; margin:0; letter-spacing:0; overflow-wrap:anywhere; }
     .dialog-price { color:var(--gold); font-size:1.18rem; font-weight:700; margin:.6rem 0 1rem; }
     .dialog-desc { font-size:.92rem; white-space:pre-line; line-height:1.55; }
-    .dialog-tags { display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; margin-top:1.1rem; border-top:1px solid #d9bc8030; padding-top:.9rem; }
-    .dialog-tags .tag-pill { font-size:.8rem; padding:.45rem .6rem; }
     .dialog-allergeni { color:#c8bca9; border-top:1px solid #d9bc8030; font-size:.74rem; margin:1.2rem 0 0; padding-top:.8rem; }
     body.dialog-open { overflow:hidden; }
     button:focus-visible,a:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
@@ -304,70 +286,52 @@
     <div class="interactive-tools" id="interactiveTools" hidden>
       <label class="search-wrap" for="menuSearch">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.1"/><path d="m16 16 4.8 4.8"/></svg>
-        <input type="search" id="menuSearch" placeholder="Cerca prodotti, ingredienti, caratteristiche" autocomplete="off" />
+        <input type="search" id="menuSearch" placeholder="Cerca prodotti o ingredienti" autocomplete="off" />
         <button id="clearSearch" type="button" class="clear-search" aria-label="Cancella ricerca" hidden>×</button>
       </label>
-      <div class="filter-area">
-        <div class="filter-head">
-          <p class="filter-heading">Filtra per caratteristiche</p>
-          <button type="button" class="reset-filters" id="resetFilters" hidden>Azzera filtri</button>
-        </div>
-        <div class="filter-list" id="filterList" aria-label="Caratteristiche dei prodotti"></div>
-        <p class="filter-help">Le etichette con ? sono indicazioni preliminari da confermare. I filtri degli allergeni mostrano i prodotti segnalati, non quelli privi dell'allergene. Chiedi sempre al personale di sala.</p>
-      </div>
       <div class="quick-categories" id="quickCategories" aria-label="Vai alla categoria"></div>
       <div class="tool-meta"><p id="searchStatus" role="status">Tocca un prodotto per vedere la foto e i dettagli.</p></div>
     </div>
-    <p id="noResults" class="no-results" hidden>Nessun prodotto corrisponde alla ricerca. Prova con un altro nome o modifica i filtri. L'assenza di risultati non è una garanzia per allergie o intolleranze.</p>
+    <p id="noResults" class="no-results" hidden>Nessun prodotto corrisponde alla ricerca. Prova con un altro nome o ingrediente.</p>
 
-    <!--
-      COME AGGIUNGERE FOTO E CARATTERISTICHE A UN PRODOTTO:
-      <div class="item" data-photo="foto/nome.jpg" data-tags="glutine, lattosio">
-      data-tags = etichette confermate dal personale.
-      data-tags-suggested = indicazioni preliminari con ?, non confermate.
-      Se data-tags è presente, sostituisce le indicazioni preliminari del prodotto.
-      Valori utilizzabili: surgelato, glutine, vegetariano, vegano, lattosio, frutta-secca.
-      Solo se verificati: senza-glutine, senza-lattosio, senza-frutta-secca.
-      L'asterisco originale indica sempre un possibile prodotto surgelato/congelato.
-      Gli allergeni e le contaminazioni devono essere verificati prima di pubblicare i dati.
-    -->
+    <!-- Per aggiungere una fotografia: <div class="item" data-photo="foto/nome.jpg"> -->
  <section id="antipasti">
       <h2>Antipasti</h2>
       <div class="section-rule"></div>
-      <div class="item" data-tags-suggested="surgelato, vegetariano, vegano"><div class="item-top"><div class="item-name">Patatine fritte * </div><div class="dots"></div><div class="price">€ 2,50</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="surgelato, vegetariano, vegano"><div class="item-top"><div class="item-name">Panelle (10pz) * </div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="surgelato, glutine"><div class="item-top"><div class="item-name">Arancinette (6pz) * </div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="surgelato"><div class="item-top"><div class="item-name">Alette di pollo (6pz) * </div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="surgelato, glutine"><div class="item-top"><div class="item-name">Nuggets (8pz) * </div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="surgelato, glutine, vegetariano"><div class="item-top"><div class="item-name">Anelli di cipolla (8pz) * </div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="surgelato, glutine, lattosio"><div class="item-top"><div class="item-name">Antipasto caldo</div><div class="dots"></div><div class="price">€ 4,00 a persona</div></div><div class="item-desc">Patatine fritte *, Panelle *, Crocchè *, Nuggets di pollo *, Mozzarelline *, Anelli di cipolla *</div></div>
-      <div class="item" data-tags-suggested="glutine, lattosio, frutta-secca"><div class="item-top"><div class="item-name">Tris di pizzette fritte</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc"><ul><li>1 con pomodoro, mozzarella e basilico;</li><li>1 con mortadella e pesto di pistacchio; </li><li> 1 con philadelphia, speck e noci;</li></ul></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Patatine fritte * </div><div class="dots"></div><div class="price">€ 2,50</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Panelle (10pz) * </div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Arancinette (6pz) * </div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Alette di pollo (6pz) * </div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Nuggets (8pz) * </div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Anelli di cipolla (8pz) * </div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Antipasto caldo</div><div class="dots"></div><div class="price">€ 4,00 a persona</div></div><div class="item-desc">Patatine fritte *, Panelle *, Crocchè *, Nuggets di pollo *, Mozzarelline *, Anelli di cipolla *</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Tris di pizzette fritte</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc"><ul><li>1 con pomodoro, mozzarella e basilico;</li><li>1 con mortadella e pesto di pistacchio; </li><li> 1 con philadelphia, speck e noci;</li></ul></div></div>
       <div class="item"><div class="item-top"><div class="item-name">Frittura di pesce</div><div class="dots"></div><div class="price">€ 15,00</div></div><div class="item-desc">Calamari, Gamberoni, Latterini, Frittelle di alghe (secondo disponibilità del giorno)</div></div>
-      <div class="item" data-tags-suggested="glutine, vegetariano, vegano"><div class="item-top"><div class="item-name">Bruschette italiane (5pz)</div><div class="dots"></div><div class="price">€ 4,50</div></div><div class="item-desc">Pomodoro e basilico</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Bruschette italiane (5pz)</div><div class="dots"></div><div class="price">€ 4,50</div></div><div class="item-desc">Pomodoro e basilico</div></div>
     </section>
 
     <section id="panini">
       <h2>Panini</h2>
       <div class="section-rule"></div>
-      <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Cartoccio</div><div class="dots"></div><div class="price">€ 3,50</div></div><div class="item-desc">Prosciutto cotto, Mozzarella fiordilatte</div></div>
-      <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Topolino</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc">Prosciutto cotto, Mozzarella fiordilatte, Wurstel</div></div>
-            <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Bresaola</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc">Bresaola, Rucola, Scaglie di grana</div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Hamburger basic</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc">Hamburger di vitello, Lattuga, Pomodoro</div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Panino Pollo</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc">Petto di pollo panato (fritto o alla piastra), Lattuga, Pomodoro</div></div>
-      <div class="item" data-tags-suggested="glutine, vegetariano, lattosio"><div class="item-top"><div class="item-name">Caprese</div><div class="dots"></div><div class="price">€ 3,50</div></div><div class="item-desc">Mozzarella fiordilatte, Pomodoro, Basilico, Olio, Sale, Pepe</div></div>
-      <div class="item" data-tags-suggested="surgelato, glutine, lattosio"><div class="item-top"><div class="item-name">America</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Hamburger di vitello, Lattuga, Pomodoro, Cheddar, Bacon croccante, Cipolla caramellata, Contorno di patatine fritte *</div></div>
-      <div class="item" data-tags-suggested="surgelato, glutine, lattosio"><div class="item-top"><div class="item-name">America con pollo fritto</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Petto di pollo panato fritto, Lattuga, Pomodoro, Cheddar, Bacon croccante, Cipolla caramellata, Contorno di patatine fritte *</div></div>
-      <div class="item" data-tags-suggested="glutine, lattosio, frutta-secca"><div class="item-top"><div class="item-name">Pistacchio</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Mortadella, Stracciatella, Granella di pistacchio</div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Porchetta</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Porchetta, Olio, Succo di limone, Cipolla caramellata</div></div>
-      <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Crudo</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc">Prosciutto crudo, Rucola, Pomodoro, Scaglie di grana</div></div>
-      <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Diavolo</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Salame piccante, Emmental, Funghi piccanti, Salsiccia</div></div>
-      <div class="item" data-tags-suggested="surgelato, glutine, lattosio"><div class="item-top"><div class="item-name">Smash burger</div><div class="dots"></div><div class="price">€ 10,00</div></div><div class="item-desc">Doppio hamburger di vitello pressato, Lattuga, Pomodoro, Cheddar, Bacon croccante, Cipolla caramellata, Contorno di patatine fritte *</div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Hot dog</div><div class="dots"></div><div class="price">€ 3,00</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="surgelato, glutine"><div class="item-top"><div class="item-name">Patasiccia</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc">Patatine fritte *, Salsiccia</div></div>
-      <div class="item" data-tags-suggested="surgelato, glutine, vegetariano, vegano"><div class="item-top"><div class="item-name">Patatoso</div><div class="dots"></div><div class="price">€ 2,50</div></div><div class="item-desc">Patatine fritte *</div></div>
-      <div class="item" data-tags-suggested="surgelato, glutine, lattosio"><div class="item-top"><div class="item-name">America crunch</div><div class="dots"></div><div class="price">€ 10,00</div></div><div class="item-desc">Pollo con panatura di cornflakes fritto, Lattuga, Pomodoro, Cheddar, Bacon croccante, Cipolla caramellata, Contorno di patatine fritte *</div></div>
-      <div class="item" data-tags-suggested="glutine, lattosio, frutta-secca"><div class="item-top"><div class="item-name">Pistacchione</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Hamburger di vitello, Funghi aromatizzati al pistacchio, Stracciatella</div></div>
-      <div class="item" data-tags-suggested="glutine, lattosio, frutta-secca"><div class="item-top"><div class="item-name">Speckiato</div><div class="dots"></div><div class="price">€ 6,50</div></div><div class="item-desc">Speck, Stracciatella, Noci, Miele</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Cartoccio</div><div class="dots"></div><div class="price">€ 3,50</div></div><div class="item-desc">Prosciutto cotto, Mozzarella fiordilatte</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Topolino</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc">Prosciutto cotto, Mozzarella fiordilatte, Wurstel</div></div>
+            <div class="item"><div class="item-top"><div class="item-name">Bresaola</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc">Bresaola, Rucola, Scaglie di grana</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Hamburger basic</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc">Hamburger di vitello, Lattuga, Pomodoro</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Panino Pollo</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc">Petto di pollo panato (fritto o alla piastra), Lattuga, Pomodoro</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Caprese</div><div class="dots"></div><div class="price">€ 3,50</div></div><div class="item-desc">Mozzarella fiordilatte, Pomodoro, Basilico, Olio, Sale, Pepe</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">America</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Hamburger di vitello, Lattuga, Pomodoro, Cheddar, Bacon croccante, Cipolla caramellata, Contorno di patatine fritte *</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">America con pollo fritto</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Petto di pollo panato fritto, Lattuga, Pomodoro, Cheddar, Bacon croccante, Cipolla caramellata, Contorno di patatine fritte *</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Pistacchio</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Mortadella, Stracciatella, Granella di pistacchio</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Porchetta</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Porchetta, Olio, Succo di limone, Cipolla caramellata</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Crudo</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc">Prosciutto crudo, Rucola, Pomodoro, Scaglie di grana</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Diavolo</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Salame piccante, Emmental, Funghi piccanti, Salsiccia</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Smash burger</div><div class="dots"></div><div class="price">€ 10,00</div></div><div class="item-desc">Doppio hamburger di vitello pressato, Lattuga, Pomodoro, Cheddar, Bacon croccante, Cipolla caramellata, Contorno di patatine fritte *</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Hot dog</div><div class="dots"></div><div class="price">€ 3,00</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Patasiccia</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc">Patatine fritte *, Salsiccia</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Patatoso</div><div class="dots"></div><div class="price">€ 2,50</div></div><div class="item-desc">Patatine fritte *</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">America crunch</div><div class="dots"></div><div class="price">€ 10,00</div></div><div class="item-desc">Pollo con panatura di cornflakes fritto, Lattuga, Pomodoro, Cheddar, Bacon croccante, Cipolla caramellata, Contorno di patatine fritte *</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Pistacchione</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Hamburger di vitello, Funghi aromatizzati al pistacchio, Stracciatella</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Speckiato</div><div class="dots"></div><div class="price">€ 6,50</div></div><div class="item-desc">Speck, Stracciatella, Noci, Miele</div></div>
       <p class="note">
         Salse disponibili: Ketchup, Maionese, Salsa rosa, Salsa barbecue, Salsa cheddar, Salsa nachos, Salsa burger, Senape, Salsa kebab, Salsa yogurt
 </p>
@@ -377,9 +341,9 @@
     <section id="piadine">
       <h2>Piadine</h2>
       <div class="section-rule"></div>
-      <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Piadina classica</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc">Mozzarella fiordilatte, Pomodoro, Lattuga, Prosciutto cotto</div></div>
-            <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Piadina al crudo</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Prosciutto crudo, Rucola, Pomodoro, Scaglie di grana</div></div>
-      <div class="item" data-tags-suggested="surgelato, glutine, lattosio"><div class="item-top"><div class="item-name">Wrap</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Petto di pollo panato (fritto o alla piastra), Lattuga, Pomodoro, Cheddar, Cipolla caramellata, Contorno di patatine fritte *</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Piadina classica</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc">Mozzarella fiordilatte, Pomodoro, Lattuga, Prosciutto cotto</div></div>
+            <div class="item"><div class="item-top"><div class="item-name">Piadina al crudo</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Prosciutto crudo, Rucola, Pomodoro, Scaglie di grana</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Wrap</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Petto di pollo panato (fritto o alla piastra), Lattuga, Pomodoro, Cheddar, Cipolla caramellata, Contorno di patatine fritte *</div></div>
       <p class="note">
   Ogni panino che si può vedere all'interno del menù può essere fatto a piadina! (aggiunzione €1 rispetto al prezzo del panino)
 </p>
@@ -389,17 +353,17 @@
     <section id="bruschettoni">
       <h2>Bruschettoni</h2>
       <div class="section-rule"></div>
-            <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Bruschettone porchetta </div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Porchetta, Emmental, Cipolla caramellata</div></div>
-      <div class="item" data-tags-suggested="glutine, lattosio, frutta-secca"><div class="item-top"><div class="item-name">Bruschettone pistacchioso</div><div class="dots"></div><div class="price">€ 10,00</div></div><div class="item-desc">Mortadella, Stracciatella, Pesto di pistacchio, Granella di pistacchio</div></div>
-      <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Bruschettone pollo</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Straccetti di pollo panato fritto, Bacon croccante, Cheddar</div></div>
- <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Bruschettone rustico</div><div class="dots"></div><div class="price">€ 9,00</div></div><div class="item-desc">Salsiccia, Emmental, Funghi</div></div>
+            <div class="item"><div class="item-top"><div class="item-name">Bruschettone porchetta </div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Porchetta, Emmental, Cipolla caramellata</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Bruschettone pistacchioso</div><div class="dots"></div><div class="price">€ 10,00</div></div><div class="item-desc">Mortadella, Stracciatella, Pesto di pistacchio, Granella di pistacchio</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Bruschettone pollo</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Straccetti di pollo panato fritto, Bacon croccante, Cheddar</div></div>
+ <div class="item"><div class="item-top"><div class="item-name">Bruschettone rustico</div><div class="dots"></div><div class="price">€ 9,00</div></div><div class="item-desc">Salsiccia, Emmental, Funghi</div></div>
     </section>
 
     <section id="taglieri">
       <h2>Taglieri</h2>
       <div class="section-rule"></div>
-      <div class="item" data-tags-suggested="lattosio"><div class="item-top"><div class="item-name">Tagliere di salumi e formaggi</div><div class="dots"></div><div class="price">€ 12,00 a persona</div></div><div class="item-desc">Salumi e formaggi della casa</div></div>
-            <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Tagliere SWING</div><div class="dots"></div><div class="price">€ 18,00 a persona</div></div><div class="item-desc">Salsiccia, Pollo fritto, Alette di pollo, Hamburger di vitello, Porchetta, Nuggets di pollo, Spiedini di carne di vitello, Contorno di patatine. Altri contorni secondo la disponibilità del giorno</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Tagliere di salumi e formaggi</div><div class="dots"></div><div class="price">€ 12,00 a persona</div></div><div class="item-desc">Salumi e formaggi della casa</div></div>
+            <div class="item"><div class="item-top"><div class="item-name">Tagliere SWING</div><div class="dots"></div><div class="price">€ 18,00 a persona</div></div><div class="item-desc">Salsiccia, Pollo fritto, Alette di pollo, Hamburger di vitello, Porchetta, Nuggets di pollo, Spiedini di carne di vitello, Contorno di patatine. Altri contorni secondo la disponibilità del giorno</div></div>
     </section>
     
  <section id="secondi">
@@ -415,34 +379,34 @@
      <section id="pinse">
       <h2>Pinse</h2>
       <div class="section-rule"></div>
-      <div class="item" data-tags-suggested="glutine, vegetariano, lattosio"><div class="item-top"><div class="item-name">Pinsa margherita</div><div class="dots"></div><div class="price">€ 7,00</div></div><div class="item-desc">Pomodoro, Mozzarella</div></div>
-            <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Pinsa romana</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Pomodoro, Mozzarella, Prosciutto cotto</div></div>
-        <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Pinsa viennese</div><div class="dots"></div><div class="price">€ 7,50</div></div><div class="item-desc">Pomodoro, Mozzarella, Wurstel</div></div>
-        <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Pinsa boscaiola</div><div class="dots"></div><div class="price">€ 10,00</div></div><div class="item-desc">Pomodoro, Mozzarella, Salsiccia, Funghi (freschi o sott'olio)</div></div>
-        <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Pinsa tonnata</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Pomodoro, Mozzarella, Tonno, Cipolla, Olive</div></div>
-        <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Pinsa diavola</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Pomodoro, Mozzarella, Salame piccante, Cipolla, Olive</div></div>
-        <div class="item" data-tags-suggested="glutine, lattosio, frutta-secca"><div class="item-top"><div class="item-name">Pinsa mortadella</div><div class="dots"></div><div class="price">€ 12,00</div></div><div class="item-desc">Mortadella, Stracciatella, Pesto di pistacchio, Granella di pistacchio</div></div>
-        <div class="item" data-tags-suggested="glutine, lattosio"><div class="item-top"><div class="item-name">Pinsa tartufo</div><div class="dots"></div><div class="price">€ 14,00</div></div><div class="item-desc">Mortadella, Bufala, Tartufo</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Pinsa margherita</div><div class="dots"></div><div class="price">€ 7,00</div></div><div class="item-desc">Pomodoro, Mozzarella</div></div>
+            <div class="item"><div class="item-top"><div class="item-name">Pinsa romana</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Pomodoro, Mozzarella, Prosciutto cotto</div></div>
+        <div class="item"><div class="item-top"><div class="item-name">Pinsa viennese</div><div class="dots"></div><div class="price">€ 7,50</div></div><div class="item-desc">Pomodoro, Mozzarella, Wurstel</div></div>
+        <div class="item"><div class="item-top"><div class="item-name">Pinsa boscaiola</div><div class="dots"></div><div class="price">€ 10,00</div></div><div class="item-desc">Pomodoro, Mozzarella, Salsiccia, Funghi (freschi o sott'olio)</div></div>
+        <div class="item"><div class="item-top"><div class="item-name">Pinsa tonnata</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Pomodoro, Mozzarella, Tonno, Cipolla, Olive</div></div>
+        <div class="item"><div class="item-top"><div class="item-name">Pinsa diavola</div><div class="dots"></div><div class="price">€ 8,00</div></div><div class="item-desc">Pomodoro, Mozzarella, Salame piccante, Cipolla, Olive</div></div>
+        <div class="item"><div class="item-top"><div class="item-name">Pinsa mortadella</div><div class="dots"></div><div class="price">€ 12,00</div></div><div class="item-desc">Mortadella, Stracciatella, Pesto di pistacchio, Granella di pistacchio</div></div>
+        <div class="item"><div class="item-top"><div class="item-name">Pinsa tartufo</div><div class="dots"></div><div class="price">€ 14,00</div></div><div class="item-desc">Mortadella, Bufala, Tartufo</div></div>
     </section>
     
         <section id="insalate">
       <h2>Insalate</h2>
       <div class="section-rule"></div>
-      <div class="item" data-tags-suggested="vegetariano, lattosio"><div class="item-top"><div class="item-name">Insalata caprese</div><div class="dots"></div><div class="price">€ 4,50</div></div><div class="item-desc">Mozzarella, Pomodoro, Lattuga</div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Insalata gallo</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Pollo panato alla piastra, Lattuga, Pomodoro, Mais</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Insalata caprese</div><div class="dots"></div><div class="price">€ 4,50</div></div><div class="item-desc">Mozzarella, Pomodoro, Lattuga</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Insalata gallo</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Pollo panato alla piastra, Lattuga, Pomodoro, Mais</div></div>
     </section>
 
 
         <section id="dolci">
       <h2>Dolci</h2>
       <div class="section-rule"></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Crepes</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc"></div></div>
-            <div class="item" data-tags-suggested="surgelato, glutine, lattosio"><div class="item-top"><div class="item-name">Tortino al cioccolato *</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="surgelato, lattosio, frutta-secca"><div class="item-top"><div class="item-name">Parfait di mandorle *</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc"></div></div>
-          <div class="item" data-tags-suggested="surgelato, glutine, lattosio"><div class="item-top"><div class="item-name">Tiramisù *</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc"></div></div>
-          <div class="item" data-tags-suggested="glutine, lattosio, frutta-secca"><div class="item-top"><div class="item-name">Waffel alla nutella</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc"></div></div>
-           <div class="item" data-tags-suggested="surgelato, glutine, lattosio"><div class="item-top"><div class="item-name">Cheesecake ai frutti di bosco *</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
-           <div class="item" data-tags-suggested="lattosio, frutta-secca"><div class="item-top"><div class="item-name">Pinsa alla nutella</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Crepes</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc"></div></div>
+            <div class="item"><div class="item-top"><div class="item-name">Tortino al cioccolato *</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Parfait di mandorle *</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc"></div></div>
+          <div class="item"><div class="item-top"><div class="item-name">Tiramisù *</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc"></div></div>
+          <div class="item"><div class="item-top"><div class="item-name">Waffel alla nutella</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc"></div></div>
+           <div class="item"><div class="item-top"><div class="item-name">Cheesecake ai frutti di bosco *</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
+           <div class="item"><div class="item-top"><div class="item-name">Pinsa alla nutella</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc"></div></div>
           <p class="note">
   Aggiunzione panna: €0.50; Aggiunzione glassa al cioccolato fondente: €0.50
 </p>
@@ -453,27 +417,27 @@
       <h2>Birre in bottiglia</h2>
       <div class="section-rule"></div>
 
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Beck's</div><div class="dots"></div><div class="price">€ 2,50</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Heineken</div><div class="dots"></div><div class="price">€ 2,50</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Ceres</div><div class="dots"></div><div class="price">€ 3,50</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Tennent's</div><div class="dots"></div><div class="price">€ 3,50</div></div><div class="item-desc"></div></div>
-            <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Ceres lager</div><div class="dots"></div><div class="price">€ 2,50</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Paulaner</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
-       <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Franziskaner</div><div class="dots"></div><div class="price">€ 2,50</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Leffe</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc">Bionda o rossa</div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Corona</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Messina</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Chimay</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Rossa o blu</div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Birra dello stretto</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc">Non filtrata, lager o rossa</div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Birra analcolica</div><div class="dots"></div><div class="price">€ 3,00</div></div><div class="item-desc">Heineken 0</div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Birra al limone</div><div class="dots"></div><div class="price">€ 2,50</div></div><div class="item-desc">Peroni</div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Faxe</div><div class="dots"></div><div class="price">€ 3,50</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Ceres 10</div><div class="dots"></div><div class="price">€ 3,50</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Desperados</div><div class="dots"></div><div class="price">€ 3,50</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Du demon</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Bud</div><div class="dots"></div><div class="price">€ 3,00</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Ichnusa</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
-        <div class="item" data-tags-suggested="glutine"><div class="item-top"><div class="item-name">Chouffe</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">IPA, bionda o ambrata</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Beck's</div><div class="dots"></div><div class="price">€ 2,50</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Heineken</div><div class="dots"></div><div class="price">€ 2,50</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Ceres</div><div class="dots"></div><div class="price">€ 3,50</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Tennent's</div><div class="dots"></div><div class="price">€ 3,50</div></div><div class="item-desc"></div></div>
+            <div class="item"><div class="item-top"><div class="item-name">Ceres lager</div><div class="dots"></div><div class="price">€ 2,50</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Paulaner</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
+       <div class="item"><div class="item-top"><div class="item-name">Franziskaner</div><div class="dots"></div><div class="price">€ 2,50</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Leffe</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc">Bionda o rossa</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Corona</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Messina</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Chimay</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Rossa o blu</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Birra dello stretto</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc">Non filtrata, lager o rossa</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Birra analcolica</div><div class="dots"></div><div class="price">€ 3,00</div></div><div class="item-desc">Heineken 0</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Birra al limone</div><div class="dots"></div><div class="price">€ 2,50</div></div><div class="item-desc">Peroni</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Faxe</div><div class="dots"></div><div class="price">€ 3,50</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Ceres 10</div><div class="dots"></div><div class="price">€ 3,50</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Desperados</div><div class="dots"></div><div class="price">€ 3,50</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Du demon</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Bud</div><div class="dots"></div><div class="price">€ 3,00</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Ichnusa</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
+        <div class="item"><div class="item-top"><div class="item-name">Chouffe</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">IPA, bionda o ambrata</div></div>
     </section>
 
    <section id="bibite">
@@ -510,7 +474,7 @@
             <div class="item"><div class="item-top"><div class="item-name">Gin lemon</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Gin, Tonica al limone</div></div>
        <div class="item"><div class="item-top"><div class="item-name">Gin fizz</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Gin, Succo di limone, Sciroppo di zucchero, Soda</div></div>
       <div class="item"><div class="item-top"><div class="item-name">Black russian</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Vodka, Liquore al caffè</div></div>
-      <div class="item" data-tags-suggested="lattosio"><div class="item-top"><div class="item-name">White russian</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Vodka, Liquore al caffè, Panna montata</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">White russian</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Vodka, Liquore al caffè, Panna montata</div></div>
       <div class="item"><div class="item-top"><div class="item-name">Moscow mule</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Vodka, Succo di limone, Ginger beer</div></div>
       <div class="item"><div class="item-top"><div class="item-name">London mule</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Gin, Succo di limone, Ginger beer</div></div>
       <div class="item"><div class="item-top"><div class="item-name">Rum e cola</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Rum bianco, Coca-cola</div></div>
@@ -520,8 +484,8 @@
       <div class="item"><div class="item-top"><div class="item-name">Sex on the beach</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Vodka, Liquore alla pesca, SUcco d'arancia, Sciroppo di mirtillo</div></div>
       <div class="item"><div class="item-top"><div class="item-name">Angelo azzurro</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Gin, Triple sec, Blue curaccao</div></div>
       <div class="item"><div class="item-top"><div class="item-name">Quattro bianchi</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Gin, Rum bianco, Vodka, Tequila</div></div>
-      <div class="item" data-tags-suggested="frutta-secca"><div class="item-top"><div class="item-name">Godfather</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Scotch Whiskey, Amaretto disaronno</div></div>
-      <div class="item" data-tags-suggested="frutta-secca"><div class="item-top"><div class="item-name">Godmother</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Vodka, Amaretto disaronno</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Godfather</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Scotch Whiskey, Amaretto disaronno</div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Godmother</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Vodka, Amaretto disaronno</div></div>
             <div class="item"><div class="item-top"><div class="item-name">Screwdriver</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Vodka, Succo d'arancia</div></div>
       <div class="item"><div class="item-top"><div class="item-name">Tequila sunrise</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Tequila, Succo d'arancia, Sciroppo di granatina</div></div>
       <div class="item"><div class="item-top"><div class="item-name">Paloma</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Tequila, Succo di lime, Soda al pompelmo rosa</div></div>
@@ -573,7 +537,7 @@
         <div class="item"><div class="item-top"><div class="item-name">Long island</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Vodka, Rum, Gin, Triplesec, Sweet and sour, Coca cola</div></div>
         <div class="item"><div class="item-top"><div class="item-name">Japanese</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Vodka, Rum, Gin, Midori, Sweet and sour, Sprite</div></div>
         <div class="item"><div class="item-top"><div class="item-name">Miami ice</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Vodka, Rum, Gin, Blue curacao, Sweet and sour, Sprite</div></div>
-        <div class="item" data-tags-suggested="frutta-secca"><div class="item-top"><div class="item-name">Italian ice tea</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Vodka, Rum, Gin, Amaretto disaronno, Sweet and sour, Coca cola</div></div>
+        <div class="item"><div class="item-top"><div class="item-name">Italian ice tea</div><div class="dots"></div><div class="price">€ 6,00</div></div><div class="item-desc">Vodka, Rum, Gin, Amaretto disaronno, Sweet and sour, Coca cola</div></div>
 
       
 <h3>Cocktail analcolici</h3>
@@ -581,7 +545,7 @@
 <div class="item"><div class="item-top"><div class="item-name">Virgin Mojito</div><div class="dots"></div><div class="price">€ 4,50</div></div><div class="item-desc">Lime, Menta fresca, Zucchero di canna, Soda</div></div>
 <div class="item"><div class="item-top"><div class="item-name">Virgin Colada</div><div class="dots"></div><div class="price">€ 4,50</div></div><div class="item-desc">Succo di ananas, Sciroppo di cocco</div></div>
       <div class="item"><div class="item-top"><div class="item-name">Virgin Spritz</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc">Crodino, Succo d'arancia, Tonica</div></div>
-<div class="item" data-tags-suggested="lattosio"><div class="item-top"><div class="item-name">Pink Panther</div><div class="dots"></div><div class="price">€ 4,50</div></div><div class="item-desc">Sciroppo di fragola, Sciroppo di cocco, Succo d'ananas, Panna montata</div></div>
+<div class="item"><div class="item-top"><div class="item-name">Pink Panther</div><div class="dots"></div><div class="price">€ 4,50</div></div><div class="item-desc">Sciroppo di fragola, Sciroppo di cocco, Succo d'ananas, Panna montata</div></div>
 <div class="item"><div class="item-top"><div class="item-name">Virgin Passion</div><div class="dots"></div><div class="price">€ 4,50</div></div><div class="item-desc">Passion fruit, Succo di lime, Sciroppo alla vaniglia, Sprite</div></div>
 <div class="item"><div class="item-top"><div class="item-name">Swing Red</div><div class="dots"></div><div class="price">€ 4,50</div></div><div class="item-desc">Sciroppo di fragola, Succo di arancia, Succo di lime, Sprite</div></div>
 <div class="item"><div class="item-top"><div class="item-name">Swing Tropical</div><div class="dots"></div><div class="price">€ 4,50</div></div><div class="item-desc">Succo di ananas, Sciroppo di mango e passion fruit, Succo di passion fruit, Soda</div></div>
@@ -608,14 +572,14 @@
       <div class="item"><div class="item-top"><div class="item-name">Amaro del capo</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
     <div class="item"><div class="item-top"><div class="item-name">Amaro del capo calabro</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
     <div class="item"><div class="item-top"><div class="item-name">Cynar</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
-      <div class="item" data-tags-suggested="lattosio"><div class="item-top"><div class="item-name">Baileys</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
+      <div class="item"><div class="item-top"><div class="item-name">Baileys</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
     <div class="item"><div class="item-top"><div class="item-name">Monte polizo</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
     <div class="item"><div class="item-top"><div class="item-name">Amara</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc"></div></div>
       <div class="item"><div class="item-top"><div class="item-name">Campari</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
     <div class="item"><div class="item-top"><div class="item-name">Martini bianco</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
  <div class="item"><div class="item-top"><div class="item-name">Passito</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
      <div class="item"><div class="item-top"><div class="item-name">Amaro florio</div><div class="dots"></div><div class="price">€ 5,00</div></div><div class="item-desc"></div></div>
-     <div class="item" data-tags-suggested="frutta-secca"><div class="item-top"><div class="item-name">Frangelico</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
+     <div class="item"><div class="item-top"><div class="item-name">Frangelico</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
      <div class="item"><div class="item-top"><div class="item-name">Mozart</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
      <div class="item"><div class="item-top"><div class="item-name">Grappa 903 bianca</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
      <div class="item"><div class="item-top"><div class="item-name">Grappa 903 barrique</div><div class="dots"></div><div class="price">€ 4,00</div></div><div class="item-desc"></div></div>
@@ -715,8 +679,7 @@
         <h2 class="dialog-title" id="productTitle"></h2>
         <p class="dialog-price" id="productPrice"></p>
         <div class="dialog-desc" id="productDesc"></div>
-        <div id="productTags" class="dialog-tags" aria-label="Caratteristiche del prodotto" hidden></div>
-        <p class="dialog-allergeni">Le indicazioni con il simbolo ? sono da confermare. L'assenza di un simbolo non indica l'assenza di un allergene. Per allergie, intolleranze, ingredienti e possibili contaminazioni, chiedi sempre al personale di sala prima di ordinare.</p>
+        <p class="dialog-allergeni">Per allergie, intolleranze, ingredienti e possibili contaminazioni, chiedi sempre al personale di sala prima di ordinare.</p>
       </div>
     </div>
   </dialog>
@@ -786,76 +749,13 @@ document.body.classList.add('notranslate');
       const products=[];
       const search=$("menuSearch"), dialog=$("productDialog"), photo=$("productPhoto"), photoNote=$("photoNote");
       let photoRequest=0;
-      const activeFilters=new Set();
-      // ETICHETTE: data-tags = informazioni controllate da te.
-      // data-tags-suggested = indicazioni preliminari, visibili con il simbolo ?.
-      // Se aggiungi data-tags, sostituisce TUTTE le indicazioni preliminari di quel prodotto.
-      // Esempio: <div class="item" data-photo="foto/nome.jpg" data-tags="glutine, lattosio, vegetariano">
-      // Valori: surgelato, glutine, vegetariano, vegano, lattosio, frutta-secca.
-      // Opzionali, solo previa verifica: senza-glutine, senza-lattosio, senza-frutta-secca.
-      // L'asterisco originale resta una segnalazione di possibile surgelamento.
-      // data-photo-note="Immagine illustrativa" è facoltativo per immagini illustrative.
-      const tags={
-        "surgelato":{icon:"❄",label:"Surgelato / congelato",short:"Surgelati",aliases:"surgelato surgelati surgelamento congelato congelati"},
-        "glutine":{icon:"🌾",label:"Glutine",short:"Glutine",aliases:"glutine cereali grano frumento"},
-        "vegetariano":{icon:"🥬",label:"Vegetariano",short:"Vegetariano",aliases:"vegetariano vegetariana vegetariani vegetariane"},
-        "vegano":{icon:"🌱",label:"Vegano",short:"Vegano",aliases:"vegano vegana vegani vegane vegan"},
-        "lattosio":{icon:"🥛",label:"Latte / lattosio",short:"Latte / lattosio",aliases:"latte lattosio latticini derivati del latte"},
-        "frutta-secca":{icon:"🌰",label:"Frutta a guscio",short:"Frutta a guscio",aliases:"frutta secca frutta a guscio frutta con guscio noci nocciole mandorle pistacchi"},
-        "senza-glutine":{icon:"🌾",label:"Senza glutine",short:"Senza glutine",aliases:""},
-        "senza-lattosio":{icon:"🥛",label:"Senza lattosio",short:"Senza lattosio",aliases:""},
-        "senza-frutta-secca":{icon:"🌰",label:"Senza frutta a guscio",short:"Senza frutta a guscio",aliases:""}
-      };
-      const baseFilters=["surgelato","glutine","vegetariano","vegano","lattosio","frutta-secca"];
-      function parseTags(value) {
-        return new Set(String(value||"").split(/[,;]+/).map(x=>norm(x).replace(/\s+/g,"-")).filter(x=>Object.hasOwn(tags,x)));
-      }
-      function tagsFor(el,name,description) {
-        const confirmed=el.hasAttribute("data-tags");
-        const values=parseTags(confirmed?el.dataset.tags:el.dataset.tagsSuggested);
-        // Le opzioni "senza" non vengono mai aggiunte in automatico né da suggerimenti.
-        if(!confirmed) for(const key of values) if(key.startsWith("senza-")) values.delete(key);
-        if(values.has("vegano")) values.add("vegetariano");
-        const states=new Map([...values].map(key=>[key,{suggested:!confirmed}]));
-        if((name+" "+description).includes("*") && !states.has("surgelato"))
-          states.set("surgelato",{suggested:true});
-        // Un dato contraddittorio non può risultare "senza".
-        for(const [a,b] of [["glutine","senza-glutine"],["lattosio","senza-lattosio"],["frutta-secca","senza-frutta-secca"]])
-          if(states.has(a)&&states.has(b)) states.delete(b);
-        return new Map(Object.keys(tags).filter(key=>states.has(key)).map(key=>[key,states.get(key)]));
-      }
-      function labelFor(key,suggested,details=false) {
-        if(key==="surgelato"&&suggested) return details?"Possibile presenza di prodotto surgelato / congelato":"Possibile surgelato";
-        if(key==="lattosio"&&details) return "Latte e derivati / lattosio da verificare";
-        return tags[key].label;
-      }
-      function tagPill(key,state,details=false) {
-        const pill=document.createElement("span");
-        pill.className="tag-pill"+(state.suggested?" suggested":"");
-        pill.dataset.tag=key;
-        const icon=document.createElement("span");
-        icon.className="tag-icon";icon.setAttribute("aria-hidden","true");icon.textContent=tags[key].icon;
-        const label=document.createElement("span");label.textContent=labelFor(key,state.suggested,details);
-        if(details&&state.suggested)label.textContent+=" · da confermare";
-        pill.append(icon,label);
-        if(state.suggested&&!details) {
-          const question=document.createElement("span");question.className="tag-question";question.textContent="?";
-          pill.append(question);pill.setAttribute("aria-label",label.textContent+" — da confermare");
-        }
-        return pill;
-      }
-      function fillTags(container,states,details=false) {
-        container.replaceChildren();
-        for(const [key,state] of states)container.append(tagPill(key,state,details));
-        container.hidden=states.size===0;
-      }
+      // Foto facoltative: data-photo="foto/nome.jpg"; data-photo-note per immagini illustrative.
       function resetAll() {
         search.value="";
-        activeFilters.clear();
         filter();
       }
       function navigateTo(section) {
-        if(search.value||activeFilters.size)resetAll();
+        if(search.value)resetAll();
         section.scrollIntoView({block:"start",behavior:"auto"});
       }
       sections.forEach(section=>{
@@ -871,14 +771,13 @@ document.body.classList.add('notranslate');
           if(!nameNode||!priceNode)return;
           const name=nameNode.textContent.trim(),price=priceNode.textContent.trim();
           const descNode=el.querySelector(".item-desc"),description=descNode?.textContent.trim()||"";
-          const states=tagsFor(el,name,description);
-          const product={el,name,price,description,descNode,category,subgroup,section,states,
+          const product={el,name,price,description,descNode,category,subgroup,section,
             image:el.dataset.photo||"",imageNote:el.dataset.photoNote||"",
-            searchable:norm([name,description,category,subgroup,...[...states.keys()].filter(k=>!k.startsWith("senza-")).map(k=>tags[k].aliases)].join(" "))};
+            searchable:norm([name,description,category,subgroup].join(" "))};
           products.push(product);
           el.classList.add("interactive-item");el.tabIndex=0;
           el.setAttribute("role","button");el.setAttribute("aria-haspopup","dialog");
-          el.setAttribute("aria-label",[name,price,...[...states].map(([key,state])=>labelFor(key,state.suggested)+(state.suggested?" da confermare":"")),"Visualizza dettagli"].join(", "));
+          el.setAttribute("aria-label",[name,price,"Visualizza dettagli"].join(", "));
           // Foto a sinistra. Se non è ancora caricata resta un riquadro neutro.
           const thumb=document.createElement("div");thumb.className="item-thumb";thumb.setAttribute("aria-hidden","true");
           const placeholder=document.createElement("div");placeholder.className="thumb-placeholder";
@@ -894,39 +793,18 @@ document.body.classList.add('notranslate');
           // Raccoglie il contenuto originale senza alterarlo.
           const body=document.createElement("div");body.className="item-body";
           while(el.firstChild)body.append(el.firstChild);
-          const badges=document.createElement("div");badges.className="product-tags";fillTags(badges,states);
           const action=document.createElement("div");action.className="item-action";
           const actionText=document.createElement("span");actionText.textContent=product.image?"Foto e dettagli":"Dettagli";
           const arrow=document.createElement("span");arrow.className="arrow";arrow.setAttribute("aria-hidden","true");arrow.textContent="›";
-          action.append(actionText,arrow);body.append(badges,action);el.append(thumb,body);
+          action.append(actionText,arrow);body.append(action);el.append(thumb,body);
           el.addEventListener("click",()=>openProduct(product));
           el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openProduct(product);}});
         });
       });
-      const filterKeys=[...baseFilters,...Object.keys(tags).filter(k=>k.startsWith("senza-")&&products.some(p=>p.states.has(k)))];
-      filterKeys.forEach(key=>{
-        const button=document.createElement("button");button.type="button";button.className="filter-chip";button.dataset.filter=key;button.setAttribute("aria-pressed","false");
-        const icon=document.createElement("span");icon.className="filter-icon";icon.setAttribute("aria-hidden","true");icon.textContent=tags[key].icon;
-        const label=document.createElement("span");label.textContent=tags[key].short;
-        button.append(icon,label);$("filterList").append(button);
-        button.addEventListener("click",()=>{if(activeFilters.has(key))activeFilters.delete(key);else activeFilters.add(key);filter();});
-      });
-      // "Senza ..." deve trovare solo etichette dichiarate e non prodotti con dati mancanti.
-      function parseSearch(raw) {
-        let q=norm(raw);const required=new Set();
-        const phrases=[
-          [/\bsenza\s+glutine\b|\bgluten[- ]free\b/g,"senza-glutine"],
-          [/\bsenza\s+lattosio\b/g,"senza-lattosio"],
-          [/\bsenza\s+frutta\s+(?:secca|a\s+guscio)\b/g,"senza-frutta-secca"]
-        ];
-        for(const [pattern,key] of phrases)q=q.replace(pattern,()=>{required.add(key);return " ";});
-        return {required,words:q.split(/\s+/).filter(Boolean)};
-      }
       function filter() {
-        const q=norm(search.value),{required,words}=parseSearch(q);
-        const requested=new Set([...required,...activeFilters]);let matches=0;
+        const q=norm(search.value),words=q.split(/\s+/).filter(Boolean);let matches=0;
         products.forEach(p=>{
-          const show=[...requested].every(key=>p.states.has(key))&&words.every(w=>p.searchable.includes(w));
+          const show=words.every(w=>p.searchable.includes(w));
           p.el.hidden=!show;if(show)matches++;
         });
         sections.forEach(section=>{
@@ -939,21 +817,18 @@ document.body.classList.add('notranslate');
             head.hidden=!visible;
             if(head.nextElementSibling?.classList.contains("subsection-rule"))head.nextElementSibling.hidden=!visible;
           });
-          section.querySelectorAll(".note").forEach(note=>note.hidden=!!q||activeFilters.size>0);
+          section.querySelectorAll(".note").forEach(note=>note.hidden=!!q);
         });
         search.parentElement.querySelector("#clearSearch").hidden=!search.value;
-        $("resetFilters").hidden=activeFilters.size===0;
-        $("filterList").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(activeFilters.has(b.dataset.filter))));
         $("noResults").hidden=matches!==0;
-        $("searchStatus").textContent=q||activeFilters.size
+        $("searchStatus").textContent=q
           ?matches+(matches===1?" prodotto trovato":" prodotti trovati")
           :"Tocca un prodotto per vedere la foto e i dettagli.";
       }
       search.addEventListener("input",filter);
       $("clearSearch").addEventListener("click",()=>{search.value="";filter();search.focus();});
-      $("resetFilters").addEventListener("click",()=>{activeFilters.clear();filter();});
       document.querySelectorAll("#navMenu a").forEach(a=>a.addEventListener("click",()=>{const sec=document.getElementById(a.hash.slice(1));if(sec)navigateTo(sec);}));
-      // Scheda prodotto con foto grande, ingredienti ed etichette.
+      // Scheda prodotto con foto grande e ingredienti.
       dialog.querySelector(".dialog-close").addEventListener("click",()=>dialog.close());
       dialog.addEventListener("click",e=>{
         if(e.target!==dialog)return;
@@ -968,7 +843,6 @@ document.body.classList.add('notranslate');
         const description=$("productDesc");description.replaceChildren();
         if(p.descNode&&p.description)[...p.descNode.childNodes].forEach(child=>description.append(child.cloneNode(true)));
         description.hidden=!p.description;
-        fillTags($("productTags"),p.states,true);
         photo.hidden=true;photo.removeAttribute("src");photoNote.hidden=true;$("noPhoto").hidden=true;
         if(!dialog.open)dialog.showModal();
         document.body.classList.add("dialog-open");dialog.scrollTop=0;
