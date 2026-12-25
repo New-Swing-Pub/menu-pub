@@ -179,8 +179,9 @@
     .item.interactive-item { display:flex; gap:.9rem; align-items:flex-start; position:relative; border:1px solid #d9bc802b; background:#100e0b; border-radius:13px; padding:.85rem; margin:.8rem 0; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .16s,border-color .16s; }
     .item.interactive-item:hover { background:#19150e; border-color:#d9bc8060; }
     .item.interactive-item:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
-    .item-thumb { display:grid; place-items:center; width:86px; height:86px; flex:0 0 86px; background:#1b1710; border:1px solid #d9bc8045; border-radius:10px; overflow:hidden; color:var(--gold-soft); }
-    .item-thumb img { display:block; width:100%; height:100%; object-fit:cover; }
+    .item-thumb { position:relative; display:grid; place-items:center; width:86px; height:86px; flex:0 0 86px; background:#1b1710; border:1px solid #d9bc8045; border-radius:10px; overflow:hidden; color:var(--gold-soft); }
+    .item-thumb img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; opacity:0; }
+    .item-thumb img.is-loaded { opacity:1; }
     .thumb-placeholder { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:.59rem; text-align:center; line-height:1.2; color:#b7a785; }
     .thumb-placeholder-mark { font-size:1.3rem; opacity:.72; }
     .item-body { min-width:0; flex:1 1 auto; }
@@ -786,10 +787,14 @@ document.body.classList.add('notranslate');
           const msg=document.createElement("span");msg.textContent="Foto";
           placeholder.append(mark,msg);thumb.append(placeholder);
           if(product.image) {
-            const img=document.createElement("img");img.alt="";img.loading="lazy";img.decoding="async";img.hidden=true;
-            img.addEventListener("load",()=>{img.hidden=false;placeholder.hidden=true;});
-            img.addEventListener("error",()=>{img.hidden=true;placeholder.hidden=false;});
+            // Le prime miniature vengono richieste subito; le altre mentre si scorre.
+            // Non usare hidden/display:none prima del caricamento: impedisce il lazy loading.
+            const img=document.createElement("img");img.alt="";
+            img.loading=products.length<=10?"eager":"lazy";img.decoding="async";
+            img.addEventListener("load",()=>{img.classList.add("is-loaded");placeholder.hidden=true;});
+            img.addEventListener("error",()=>{img.classList.remove("is-loaded");placeholder.hidden=false;});
             thumb.append(img);img.src=product.image;
+            if(img.complete&&img.naturalWidth>0){img.classList.add("is-loaded");placeholder.hidden=true;}
           }
           // Raccoglie il contenuto originale senza alterarlo.
           const body=document.createElement("div");body.className="item-body";
